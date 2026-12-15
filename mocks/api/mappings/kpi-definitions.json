@@ -1,0 +1,8 @@
+{
+  "request": { "method": "GET", "url": "/kpi-definitions" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "bodyFileName": "kpi-definitions.json"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "kpis": [
+    {
+      "id": "avg_defect_rate",
+      "name": "평균 불량률",
+      "calc": { "op": "avg", "column": "defect_rate" },
+      "unit": "개/1,000개",
+      "aggregateRisk": { "operator": ">=", "value": 3.0 },
+      "batchRisk": { "operator": ">=", "value": 4.75 }
+    },
+    {
+      "id": "avg_quality_score",
+      "name": "평균 품질점수",
+      "calc": { "op": "avg", "column": "quality_score" },
+      "unit": "점",
+      "aggregateRisk": { "operator": "<", "value": 75 },
+      "batchRisk": { "operator": "<", "value": 62 }
+    },
+    {
+      "id": "avg_downtime",
+      "name": "평균 다운타임",
+      "calc": { "op": "avg", "column": "downtime_percentage" },
+      "unit": "%",
+      "aggregateRisk": { "operator": ">=", "value": 3.0 },
+      "batchRisk": { "operator": ">=", "value": 4.75 }
+    },
+    {
+      "id": "sum_safety_incidents",
+      "name": "안전사고 합계",
+      "calc": { "op": "sum", "column": "safety_incidents" },
+      "unit": "건",
+      "aggregateRisk": null,
+      "batchRisk": { "operator": ">=", "value": 9 }
+    },
+    {
+      "id": "sum_production_volume",
+      "name": "생산량 합계",
+      "calc": { "op": "sum", "column": "production_volume" },
+      "unit": "개",
+      "aggregateRisk": null,
+      "batchRisk": null
+    }
+  ]
+}
