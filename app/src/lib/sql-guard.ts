@@ -20,6 +20,7 @@ export const assertAllowedCalculations = (sql: string) => {
   const bad = new Set<string>();
   astVisitor((v) => ({
     call: (c) => {
+      v.super().call(c);
       const name = c.function.name.toLowerCase();
       if (!AGGREGATES.has(name) && !SCALARS.has(name)) bad.add(name);
       else if (AGGREGATES.has(name) && (c.filter || c.orderBy)) bad.add(`${name}(필터/정렬)`);

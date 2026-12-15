@@ -19,6 +19,14 @@ const cases: [string, boolean][] = [
   ['SELECT * FROM t ORDER BY x ASC LIMIT 1 OFFSET 0', false],
   ['SELECT * FROM t ORDER BY x DESC LIMIT 20', true],
   ['SELECT * FROM t LIMIT 1', true],
+  ['SELECT round(max(defect_rate)::numeric,2) FROM production_batches', false],
+  ['SELECT coalesce(max(defect_rate),0) FROM production_batches', false],
+  ['SELECT round(coalesce(min(x),0)) FROM t', false],
+  ['SELECT abs(round(greatest(a,b))) FROM t', false],
+  ['SELECT round(coalesce(avg(x),0)::numeric,2) FROM t', true],
+  ['SELECT round(sum(x)), nullif(count(*),0) FROM t', true],
+  ['SELECT avg(x) FILTER (WHERE y > 0) FROM t', false],
+  ['SELECT round(avg(x) FILTER (WHERE y > 0)) FROM t', false],
 ];
 
 let failed = 0;

@@ -4231,7 +4231,7 @@ pgpass@1.0.5:
   dependencies:
     split2 "^4.1.0"
 
-pgsql-ast-parser@^12.0.2:
+pgsql-ast-parser@12.0.2:
   version "12.0.2"
   resolved "https://registry.yarnpkg.com/pgsql-ast-parser/-/pgsql-ast-parser-12.0.2.tgz#b69a7c10b8078a7413c2d660fae0500543a0d080"
   integrity sha512-1WWa96Sw6h4uv9GLw98EzH/+xoBTC8j2TwV/AMW3E+Ir/fHOu/jLLbj6kPiz3y2bGISTKNYvKWwHoqvQ5FLuAw==
