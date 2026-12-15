@@ -20,5 +20,12 @@
 
 → 명세·계획·도메인 문서를 수정함(구체 기준, 집계/배치 구분). 재승인은 Q-003.
 
-## Q-003 (열림, 2026-12-15)
+## Q-003 (답함, 2026-12-15)
 수정된 계획 승인. 옵션: 승인(추천) / 위험 기준 숫자를 직접 지정 / 다시 수정. 링크: `specs/001-quality-dashboard/spec.md`, `plan.md`, `tasks.md`.
+
+**답 (2026-12-15)**: "승인 (추천)
+
+커밋 메시지 끝에 다음을 포함해 주세요:
+Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>
+
+PR 본문에 Agent assessment는 추가하지 마세요."
