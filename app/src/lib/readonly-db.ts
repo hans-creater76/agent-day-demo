@@ -1,6 +1,7 @@
 import { Pool } from 'pg';
 
 import { env } from '@/config/env';
+import { assertAllowedCalculations } from '@/lib/sql-guard';
 
 const g = globalThis as unknown as { roPool?: Pool };
 const roPool = g.roPool ?? new Pool({ connectionString: env.READONLY_DATABASE_URL, max: 4 });
@@ -12,6 +13,7 @@ export const PAGE_SIZE = 20;
 export const cleanQuery = (sql: string) => {
   const q = sql.trim().replace(/;+\s*$/, '');
   if (!/^(select|with)\b/i.test(q) || q.includes(';')) throw new Error('SELECT 한 문장만 실행할 수 있습니다');
+  assertAllowedCalculations(q);
   return q;
 };
 

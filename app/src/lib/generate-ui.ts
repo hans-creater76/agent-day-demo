@@ -6,7 +6,7 @@ import { z } from 'zod';
 
 import { env } from '@/config/env';
 import { batchRiskCondition, fetchKpiDefinitions } from '@/lib/kpi';
-import { describeSchema, runQuery } from '@/lib/readonly-db';
+import { cleanQuery, describeSchema, runQuery } from '@/lib/readonly-db';
 import { saveQuery } from '@/lib/saved-queries';
 import { uiNotes } from '@/lib/ui-notes';
 
@@ -93,7 +93,7 @@ export const generateUi = async (question: string, history: string[]): Promise<C
     for (const el of Object.values(spec.elements)) {
       if (!allowed.has(el.type)) throw new Error(`허용되지 않은 블록: ${el.type}`);
       if (el.type === 'DataTable') {
-        el.props.query = saveQuery(String(el.props.query));
+        el.props.query = saveQuery(cleanQuery(String(el.props.query)));
       }
     }
     const issues = validateSpec(spec as never);
