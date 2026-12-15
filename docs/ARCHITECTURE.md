@@ -26,5 +26,11 @@
 | DATABASE_URL | postgres://app:app@localhost:5432/app | DB |
 | API_BASE_URL | http://localhost:8080 | 외부 API |
 
+## 이번 요청의 구성
+- 테이블: `production_batches`(CSV 3,240행 + `batch_no`), `capa_actions`(시정조치). 챗봇은 읽기 전용 계정 `app_readonly`로 두 테이블만 읽는다.
+- Mock: `GET {API_BASE_URL}/kpi-definitions`(WireMock, `mocks/api/`)가 KPI 정의를 준다. 나중에 실제 사내 품질 기준 시스템 API로 바꾼다.
+- 챗봇 모델은 Codespace의 Copilot 토큰을 쓴다(다른 키 없음).
+- 지금은 mock, 나중에 실제: KPI API(mock → 사내 API), 로그인 없음(→ 사내 로그인).
+
 ## 실행
 `bash scripts/demo.sh` → 포트 3000
