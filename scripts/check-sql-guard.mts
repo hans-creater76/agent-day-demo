@@ -27,6 +27,17 @@ const cases: [string, boolean][] = [
   ['SELECT round(sum(x)), nullif(count(*),0) FROM t', true],
   ['SELECT avg(x) FILTER (WHERE y > 0) FROM t', false],
   ['SELECT round(avg(x) FILTER (WHERE y > 0)) FROM t', false],
+  ['SELECT avg(defect_rate) * 2 FROM production_batches', false],
+  ['SELECT round(avg(x) / 2) FROM t', false],
+  ['SELECT (avg(x) + sum(y)) / count(*) FROM t', false],
+  ['SELECT coalesce(round(sum(x) - 1), 0) FROM t', false],
+  ['SELECT x * 2 FROM t', false],
+  ['SELECT -avg(x) FROM t', false],
+  ['SELECT a FROM t WHERE x + 1 > 2', false],
+  ['SELECT a FROM t ORDER BY x * 2 LIMIT 20', false],
+  ['SELECT avg(x) FROM t WHERE x > 5 AND y <= 3 AND z IN (1, 2) AND n <> 0', true],
+  ['SELECT avg(x) FROM t WHERE x > -1', true],
+  ['SELECT a || b, sum(x)::numeric FROM t GROUP BY a, b', true],
 ];
 
 let failed = 0;

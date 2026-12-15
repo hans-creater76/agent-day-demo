@@ -7,6 +7,14 @@ const SCALARS = new Set([
   'to_char', 'date_trunc', 'length', 'trim', 'now', 'current_date',
 ]);
 
+const ARITHMETIC_OPS = new Set(['+', '-', '*', '/', '%', '^']);
+const isConstant = (e: { type: string; operand?: unknown; left?: unknown; right?: unknown }): boolean => {
+  if (['integer', 'numeric', 'string', 'constant', 'null', 'boolean'].includes(e.type)) return true;
+  if (e.type === 'unary' || e.type === 'cast') return isConstant(e.operand as never);
+  if (e.type === 'binary') return isConstant(e.left as never) && isConstant(e.right as never);
+  return false;
+};
+
 export class CalcNotAllowedError extends Error {}
 
 export const assertAllowedCalculations = (sql: string) => {
@@ -24,6 +32,15 @@ export const assertAllowedCalculations = (sql: string) => {
       const name = c.function.name.toLowerCase();
       if (!AGGREGATES.has(name) && !SCALARS.has(name)) bad.add(name);
       else if (AGGREGATES.has(name) && (c.filter || c.orderBy)) bad.add(`${name}(필터/정렬)`);
+    },
+    // 사칙연산(중첩 포함)은 평균·개수·합계 밖의 계산이므로 막는다. 리터럴끼리의 상수식만 허용한다.
+    binary: (b) => {
+      if (ARITHMETIC_OPS.has(b.op) && !isConstant(b)) bad.add(`산술식(${b.op})`);
+      v.super().binary(b);
+    },
+    unary: (u) => {
+      if ((u.op === '-' || u.op === '+') && !isConstant(u)) bad.add(`산술식(${u.op})`);
+      v.super().unary(u);
     },
     // ORDER BY … LIMIT 1은 최댓값·최솟값을 구하는 우회 경로라 막는다.
     selection: (s) => {
