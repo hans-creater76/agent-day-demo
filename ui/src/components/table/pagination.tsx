@@ -130,14 +130,17 @@ export type TablePaginationProps = {
   totalPages: number;
   currentPage: number;
   rootUrl: string;
+  query?: string;
 };
 
 export const TablePagination = ({
   totalPages,
   currentPage,
   rootUrl,
+  query,
 }: TablePaginationProps) => {
-  const createHref = (page: number) => `${rootUrl}?page=${page}`;
+  const createHref = (page: number) =>
+    `${rootUrl}?${query ? `${query}&` : ''}page=${page}`;
 
   return (
     <Pagination className="justify-end py-8">

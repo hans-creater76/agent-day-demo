@@ -5,6 +5,7 @@ const nextConfig = {
     agentUpgrade: false,
   },
   reactStrictMode: true,
+  serverExternalPackages: ['@github/copilot-sdk'],
   transpilePackages: ['@repo/ui'],
 };
 
